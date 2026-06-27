@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Launch Agent Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Agentes">
+        <div class="brand">
+          <div class="brand-mark">LA</div>
+          <div>
+            <strong>Launch Agent</strong>
+            <span>Studio</span>
+          </div>
+        </div>
+
+        <nav class="agent-nav" id="agentNav"></nav>
+
+        <section class="history-panel">
+          <div class="section-title">
+            <span>Historico</span>
+            <button class="icon-button" id="clearHistoryBtn" type="button" title="Limpar historico">x</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="activeStatus">Etapa 1 de 4</p>
+            <h1 id="agentTitle">Criador de Landing Pages</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="secondary-button" id="copyResultBtn" type="button">Copiar</button>
+            <button class="primary-button" id="exportMdBtn" type="button">Exportar MD</button>
+          </div>
+        </header>
+
+        <section class="agent-stage" id="landingAgent">
+          <div class="input-panel">
+            <div class="panel-heading">
+              <h2>Briefing da Landing Page</h2>
+              <p>Informe a oferta, nicho, publico, objetivo e tom desejado.</p>
+            </div>
+            <label>
+              Tema da landing page
+              <textarea id="landingTheme" placeholder="Ex.: Landing page para uma plataforma de agentes de IA que cria dashboards, analises e PRDs para pequenas empresas."></textarea>
+            </label>
+            <div class="form-grid">
+              <label>
+                Publico-alvo
+                <input id="landingAudience" type="text" placeholder="Ex.: empreendedores, gestores, agencias" />
+              </label>
+              <label>
+                Objetivo
+                <select id="landingGoal">
+                  <option>Capturar leads</option>
+                  <option>Vender produto</option>
+                  <option>Validar ideia</option>
+                  <option>Agendar reunioes</option>
+                  <option>Divulgar aplicativo</option>
+                </select>
+              </label>
+              <label>
+                Estilo visual
+                <select id="landingStyle">
+                  <option>Moderno e sofisticado</option>
+                  <option>Corporativo e confiavel</option>
+                  <option>Minimalista e premium</option>
+                  <option>Tecnologico e dinamico</option>
+                  <option>Educacional e claro</option>
+                </select>
+              </label>
+              <label>
+                CTA principal
+                <input id="landingCta" type="text" placeholder="Ex.: Quero gerar minha landing page" />
+              </label>
+            </div>
+            <button class="primary-button wide" id="generateLandingBtn" type="button">Gerar roteiro do Squad</button>
+          </div>
+
+          <div class="result-panel">
+            <div class="panel-heading compact">
+              <h2>Roteiro Estrategico</h2>
+              <span id="landingScore" class="score-pill">Aguardando briefing</span>
+            </div>
+            <div class="insight-grid" id="landingInsights"></div>
+            <textarea class="result-editor" id="landingOutput"></textarea>
+          </div>
+        </section>
+
+        <section class="agent-stage hidden" id="youtubeAgent">
+          <div class="input-panel">
+            <div class="panel-heading">
+              <h2>Analise de YouTube</h2>
+              <p>Cole um link de canal ou video para gerar uma leitura estrategica.</p>
+            </div>
+            <label>
+              Link do canal ou video
+              <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/..." />
+            </label>
+            <label>
+              Contexto opcional
+              <textarea id="youtubeContext" placeholder="Ex.: Quero transformar esse conteudo em ideias de aplicativo, produto e landing page."></textarea>
+            </label>
+            <label>
+              Transcricao, resumo ou pontos principais do video (opcional)
+              <textarea id="youtubeTranscript" class="tall-input" placeholder="Opcional: cole aqui a transcricao do video, descricao do canal ou um resumo com os pontos principais para aprofundar a analise."></textarea>
+            </label>
+            <div class="button-row">
+              <button class="primary-button" id="analyzeYoutubeBtn" type="button">Analisar YouTube</button>
+              <button class="secondary-button" id="youtubeExamplesBtn" type="button">Gerar exemplos praticos</button>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="panel-heading compact">
+              <h2>Resumo do YouTube</h2>
+              <span id="youtubeStatus" class="score-pill">Sem analise</span>
+            </div>
+            <div class="insight-grid" id="youtubeInsights"></div>
+            <textarea class="result-editor" id="youtubeOutput"></textarea>
+          </div>
+        </section>
+
+        <section class="agent-stage hidden" id="siteAgent">
+          <div class="input-panel">
+            <div class="panel-heading">
+              <h2>Analise de Sites</h2>
+              <p>Cole um link para gerar resumo, palavras-chave, publico e oportunidades.</p>
+            </div>
+            <label>
+              Link do site
+              <input id="siteUrl" type="url" placeholder="https://exemplo.com" />
+            </label>
+            <label>
+              Foco da analise
+              <textarea id="siteContext" placeholder="Ex.: Quero entender posicionamento, UX, copy, SEO e ideias de aplicativo."></textarea>
+            </label>
+            <label>
+              Conteudo do site, copy principal ou observacoes
+              <textarea id="siteContent" class="tall-input" placeholder="Cole aqui textos do site, secoes, headline, descricao, servicos, FAQ ou observacoes visuais."></textarea>
+            </label>
+            <div class="button-row">
+              <button class="primary-button" id="analyzeSiteBtn" type="button">Analisar site</button>
+              <button class="secondary-button" id="siteExamplesBtn" type="button">Gerar exemplos praticos</button>
+            </div>
+          </div>
+
+          <div class="result-panel">
+            <div class="panel-heading compact">
+              <h2>Resumo do Site</h2>
+              <span id="siteStatus" class="score-pill">Sem analise</span>
+            </div>
+            <div class="insight-grid" id="siteInsights"></div>
+            <textarea class="result-editor" id="siteOutput"></textarea>
+          </div>
+        </section>
+
+        <section class="agent-stage hidden" id="promptAgent">
+          <div class="input-panel">
+            <div class="panel-heading">
+              <h2>Gerador de Prompt PRD</h2>
+              <p>Combine roteiro, analises e exemplos para gerar um PRD profissional.</p>
+            </div>
+            <div class="button-row">
+              <button class="secondary-button" id="importAllBtn" type="button">Importar resultados</button>
+              <button class="primary-button" id="generatePrdBtn" type="button">Gerar Prompt PRD</button>
+            </div>
+            <label>
+              Roteiro da landing page
+              <textarea id="prdLandingInput"></textarea>
+            </label>
+            <label>
+              Analise do YouTube
+              <textarea id="prdYoutubeInput"></textarea>
+            </label>
+            <label>
+              Analise do site
+              <textarea id="prdSiteInput"></textarea>
+            </label>
+            <label>
+              Instrucoes adicionais
+              <textarea id="prdExtraInput" placeholder="Ex.: Gere um aplicativo web/mobile com login, dashboard, exportacao e painel administrativo."></textarea>
+            </label>
+          </div>
+
+          <div class="result-panel">
+            <div class="panel-heading compact">
+              <h2>Prompt Profissional</h2>
+              <div class="button-row slim">
+                <button class="secondary-button" id="exportTxtBtn" type="button">TXT</button>
+                <button class="secondary-button" id="exportDesignBtn" type="button">design.md</button>
+              </div>
+            </div>
+            <div class="insight-grid" id="prdInsights"></div>
+            <textarea class="result-editor large" id="prdOutput"></textarea>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
